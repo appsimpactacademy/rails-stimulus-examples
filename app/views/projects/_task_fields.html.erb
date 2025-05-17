@@ -1,5 +1,13 @@
 <div data-nested-form-target="item">
-  <%= f.text_field :title, placeholder: 'Task title' %>
+  <div class="form-group row mt-3">
+    <div class="col-lg-8">
+      <%= f.text_field :title, placeholder: 'Task title', class: "form-control form-control-lg" %>
+    </div>
+    <div class="col-lg-4">
+      <div class="d-grid gap-2">
+        <button type="button" data-action="nested-form#remove" class="btn btn-danger btn-lg">Remove Task</button>
+      </div>
+    </div>
+  </div>
   <%= f.hidden_field :_destroy %>
-  <button type="button" data-action="nested-form#remove">Remove Task</button>
 </div>

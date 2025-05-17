@@ -11,32 +11,35 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :title, style: "display: block" %>
-    <%= form.text_field :title %>
-  </div>
-
-  <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.textarea :description %>
-  </div>
-
-  <div data-controller="nested-form" data-nested-form-wrapper-selector-value=".tasks">
-    <div class="tasks">
-      <%= form.fields_for :tasks do |task_form| %>
-        <%= render 'task_fields', f: task_form %>
-      <% end %>
+  <div class="form-group row">
+    <div class="col-lg-10">
+      <%= form.label :title, class: 'form-label mb-2 mt-3' %>
+      <%= form.text_field :title, class: 'form-control form-control-lg' %>
     </div>
-    <template data-nested-form-target="template">
-      <%= form.fields_for :tasks, Task.new, chile_index: 'NEW_RECORD' do |task_form| %>
-        <%= render 'task_fields', f: task_form %>
-      <% end %>
-    </template>
+    <div class="col-lg-10">
+      <%= form.label :description, class: 'form-label mb-2 mt-3' %>
+      <%= form.textarea :description, class: 'form-control form-control-lg' %>
+    </div>
+  </div>
 
-    <button type="button" data-action="nested-form#add">Add Task</button>
+  <div class="form-group row">
+    <div data-controller="nested-form" data-nested-form-wrapper-selector-value=".tasks" class="col-lg-10">
+      <div class="tasks">
+        <%= form.fields_for :tasks do |task_form| %>
+          <%= render 'task_fields', f: task_form %>
+        <% end %>
+      </div>
+      <template data-nested-form-target="template">
+        <%= form.fields_for :tasks, Task.new, child_index: 'NEW_RECORD' do |task_form| %>
+          <%= render 'task_fields', f: task_form %>
+        <% end %>
+      </template>
+
+      <button type="button" data-action="nested-form#add" class="btn btn-primary btn-lg mb-2 mt-3">Add Task</button>
+    </div>
   </div>
 
   <div>
-    <%= form.submit %>
+    <%= form.submit class: 'btn btn-primary btn-lg mt-3' %>
   </div>
 <% end %>
