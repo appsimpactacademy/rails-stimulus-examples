@@ -3,7 +3,16 @@ class ProjectsController < ApplicationController
 
   # GET /projects or /projects.json
   def index
-    @projects = Project.all
+    if params[:query].present?
+      @projects = Project.where("title LIKE ?", "%#{params[:query]}%").limit(10)
+    else
+      @projects = Project.all
+    end
+
+    respond_to do |format|
+      format.html
+      format.json { render json: @projects.select(:id, :title) }
+    end
   end
 
   # GET /projects/1 or /projects/1.json

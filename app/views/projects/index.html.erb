@@ -4,6 +4,16 @@
 
 <h1>Projects</h1>
 
+<div data-controller="autocomplete" class="mb-5">
+  <input type="text" 
+         data-autocomplete-target="input" 
+         data-action="input->autocomplete#search" 
+         placeholder="Search projects by title" 
+         class="form-control form-control-lg"
+  />
+  <ul class="list-group" data-autocomplete-target="results"></ul>
+</div>
+
 <div id="projects">
   <% @projects.each do |project| %>
     <%= render project %>
